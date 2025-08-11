@@ -1,0 +1,18 @@
+ <div class="container mt-5">
+    <h1 class="text-center">Bienvenue sur The Gossip Project</h1>
+    <p class="text-center">Voici la liste des derniers potins :</p>
+
+    <ul class="list-group">
+      <% @gossips.each do |data| %>
+        <li class="list-group-item">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title"><strong>Auteur :</strong> <%= data.user.first_name %> <%= data.user.last_name %></h5>
+              <p class="card-text"><strong>Titre :</strong> <%= data.title %></p>
+              <%= link_to "Voir", gossip_path(data), class: "btn btn-primary" %>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
