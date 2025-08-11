@@ -1,9 +1,26 @@
-<h1><%= @gossip.title %></h1>
+<body>
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-md-8 mx-auto">
+        <!-- Détails du potin (ou autre contenu dynamique) -->
+        <div class="card" style="background-color: #4b0082; border: 1px solid #b8860b;">
+          <div class="card-body">
+            <h3 class="card-title" style="color: #ffd700;"><%= @gossip.title %></h3>
+            <h5 class="card-subtitle mb-2 text-muted" style="color: #f0e68c;">
+              Par <%= @gossip.user.first_name %> <%= @gossip.user.last_name %>
+            </h5>
+            <p class="card-text" style="color: #fff;">
+              <%= @gossip.content %>
+            </p>
+            <!-- Ajouter un bouton pour revenir à la liste des potins -->
+            <%= link_to 'Retour à la liste des potins', gossips_path, class: 'btn btn-warning' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<p><strong>Auteur :</strong> <%= @gossip.user.first_name %> <%= @gossip.user.last_name %></p>
-<p><strong>Ville :</strong> <%= @gossip.user.city.name if @gossip.user.city %></p>
-<p><strong>Contenu :</strong></p>
-<p><%= @gossip.content %></p>
+  <!-- Script Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
 
-<hr>
-<%= link_to "Retour à la liste", root_path %>
